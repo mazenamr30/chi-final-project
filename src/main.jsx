@@ -7,8 +7,17 @@ import "./index.css";
 
 import { ThemeProvider } from "./context/ThemeContext";
 
-const savedTheme = localStorage.getItem("theme") || "light";
-document.documentElement.classList.toggle("dark", savedTheme === "dark");
+  // تحديد الثيم الافتراضي
+  let savedTheme = localStorage.getItem("theme");
+
+  if (!savedTheme) {
+    savedTheme = "dark";
+    localStorage.setItem("theme", "dark");
+  }
+
+  // تطبيق الثيم
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.documentElement.classList.toggle("dark", savedTheme === "dark");
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

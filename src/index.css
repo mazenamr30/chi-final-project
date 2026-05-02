@@ -3,22 +3,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* الألوان الأساسية للوضع النهاري */
+/* الوضع الأساسي = ليلي */
 :root {
-    --bg-color: #ffffff;
-    --text-color: #000000;
-    --button-bg: #4a4ae2;
-    }
-
-    /* الألوان عند تفعيل الوضع الليلي */
-    [data-theme='dark'] {
     --bg-color: #1a1a2e;
     --text-color: #ffffff;
     --button-bg: #16213e;
     }
 
+    /* الوضع النهاري */
+    [data-theme='light'] {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --button-bg: #4a4ae2;
+    }
+
     body {
     background-color: var(--bg-color);
     color: var(--text-color);
-    transition: all 0.3s ease; /* لإضافة نعومة عند التغيير */
+    transition: all 0.3s ease;
     }
